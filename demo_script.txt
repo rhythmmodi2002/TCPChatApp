@@ -1,0 +1,113 @@
+TCP Chat Application – Demo Script
+
+Features Covered: Login, Direct Messages (DM), MULTI messaging, Broadcast messaging, Server Metrics & Logs
+
+Step 1: Start the Server
+
+Expected output:
+
+Server started on 127.0.0.1:5000
+
+Step 2: Launch Client 1 (user1)
+
+User input:
+
+Username: user1
+Password: pass1
+
+
+Expected output:
+
+Login successful. You can now chat!
+
+Step 3: Launch Client 2 (user2)
+
+User input:
+
+Username: user2
+Password: pass2
+
+
+Expected output:
+
+Login successful. You can now chat!
+
+Step 4: Launch Client 3 (user3)
+
+User input:
+
+Username: user3
+Password: pass3
+
+
+Expected output:
+
+Login successful. You can now chat!
+
+Step 5: Send Direct Message (DM)
+
+Client 1 input:
+
+dm user2 Hello user2!
+
+Client 2 receives:
+
+[DM] user1: Hello user2!
+
+Server log:
+
+[14:04:57] user1 -> user2 [DM] (40 bytes, 9 ms, total 1)
+
+Step 6: Send MULTI Message (Group Message)
+
+Client 1 input:
+
+multi user2,user3 Happy Diwali!
+
+
+Client 2 receives:
+
+[MULTI] user1: Happy Diwali!
+
+
+Client 3 receives:
+
+[MULTI] user1: Happy Diwali!
+
+
+Server log:
+
+[14:07:10] user1 -> user2,user3 [MULTI] (60 bytes, 6 ms, total 2)
+
+Step 7: Send Broadcast Message
+
+Client 1 input:
+
+broadcast Happy New Year!
+
+
+Client 2 receives:
+
+[BROADCAST] user1: Happy New Year!
+
+
+Client 3 receives:
+
+[BROADCAST] user1: Happy New Year!
+
+
+Server log:
+
+[14:07:50] user1 -> ALL [BROADCAST] (43 bytes, 7 ms, total 3)
+
+Step 8: View Server Metrics
+
+Server prints metrics every 10 seconds:
+
+[METRICS] Online: 3
+
+Step 9: Disconnect Clients
+
+user1 disconnected
+user2 disconnected
+user3 disconnected
